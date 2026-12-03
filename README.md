@@ -1,4 +1,4 @@
-# 💼 Sistema de Gestión de Planillas en Java
+# Sistema de Gestión de Planillas en Java
 
 Aplicación de **consola** desarrollada en **Java** que permite registrar trabajadores, calcular sus remuneraciones, consultar información, buscar trabajadores por nombre y exportar reportes a **HTML puro**.
 
@@ -11,7 +11,7 @@ Proyecto académico de **Ingeniería de Sistemas**, desarrollado con **Apache Ne
 
 ---
 
-## 📑 Tabla de contenido
+## Tabla de contenido
 
 1. [Descripción general](#-descripción-general)
 2. [Objetivo del proyecto](#-objetivo-del-proyecto)
@@ -30,15 +30,15 @@ Proyecto académico de **Ingeniería de Sistemas**, desarrollado con **Apache Ne
 
 ---
 
-## 📌 Descripción general
+## Descripción general
 
 El sistema funciona íntegramente por consola. Al iniciar, solicita registrar un usuario (correo y contraseña) y luego iniciar sesión. Una vez autenticado, se muestra un menú con ocho opciones para gestionar la información de los trabajadores.
 
 Los trabajadores se almacenan en memoria mediante un **arreglo de objetos** `Trabajador[]`. Toda la información tabular se presenta con una clase auxiliar que imprime **matrices bidimensionales** (`String[][]`), y los reportes se pueden exportar como archivos `.html` generados desde Java.
 
-> ℹ️ El sistema **no usa base de datos, frameworks ni librerías externas**. Los datos viven únicamente mientras el programa está en ejecución.
+> El sistema **no usa base de datos, frameworks ni librerías externas**. Los datos viven únicamente mientras el programa está en ejecución.
 
-## 🎯 Objetivo del proyecto
+## Objetivo del proyecto
 
 Demostrar la aplicación práctica de los siguientes conocimientos:
 
@@ -50,19 +50,19 @@ Demostrar la aplicación práctica de los siguientes conocimientos:
 - Operaciones matemáticas aplicadas a una planilla.
 - Manejo de archivos y generación de reportes HTML.
 
-## ✨ Características principales
+## Características principales
 
 | Módulo | Descripción |
 |---|---|
-| 🔐 Autenticación | Registro de usuario e inicio de sesión con máximo de **5 intentos**. |
-| 👷 Registro de trabajadores | Datos personales y laborales, DNI validado y **código generado automáticamente**. |
-| 📋 Datos personales | Listado de los trabajadores registrados. |
-| 💰 Planilla general | Sueldo base, extras, bruto, AFP, EsSalud, descuento total y neto. |
-| 🕓 Antigüedad | Años en la empresa por trabajador, mayor antigüedad y promedio. |
-| 📊 Reporte general | Detalle de remuneraciones e indicadores (total, promedio, mayor y menor sueldo neto). |
-| 🔎 Búsqueda por nombre | Búsqueda sin distinguir mayúsculas/minúsculas con resultado en tabla horizontal. |
-| 🌐 Exportación a HTML | Genera 4 reportes en la carpeta `reportes_html`. |
-| 🚪 Salir | Finaliza la ejecución del programa. |
+| Autenticación | Registro de usuario e inicio de sesión con máximo de **5 intentos**. |
+| Registro de trabajadores | Datos personales y laborales, DNI validado y **código generado automáticamente**. |
+| Datos personales | Listado de los trabajadores registrados. |
+| Planilla general | Sueldo base, extras, bruto, AFP, EsSalud, descuento total y neto. |
+| Antigüedad | Años en la empresa por trabajador, mayor antigüedad y promedio. |
+| Reporte general | Detalle de remuneraciones e indicadores (total, promedio, mayor y menor sueldo neto). |
+| Búsqueda por nombre | Búsqueda sin distinguir mayúsculas/minúsculas con resultado en tabla horizontal. |
+| Exportación a HTML | Genera 4 reportes en la carpeta `reportes_html`. |
+| Salir | Finaliza la ejecución del programa. |
 
 ## 🛠️ Tecnologías utilizadas
 
@@ -74,7 +74,7 @@ Demostrar la aplicación práctica de los siguientes conocimientos:
 | `java.util.Scanner` | Lectura de datos por teclado. |
 | `java.nio.file` | Creación de carpetas y escritura de archivos (`Files`, `Path`, `Paths`). |
 
-## 🧠 Conceptos de programación aplicados
+## Conceptos de programación aplicados
 
 - **POO:** clases y objetos, constructor, atributos `private`, getters y setters, métodos propios.
 - **Encapsulamiento:** los datos de `Trabajador` solo se acceden mediante getters y setters.
@@ -136,7 +136,7 @@ SistemaPlanilla/
 > - La carpeta `Clases/` contiene archivos declarados con `package Sistema;`, por lo que en el código se importan como `Sistema.Trabajador` y `Sistema.UtilTabla`.
 > - Existen **dos copias de `UtilTabla`** con el mismo contenido: `Sistema.UtilTabla` (la usan `Planilla`, `ConsultaTrabajadores`, `PlanillaGeneral`, `BuscarTrabajador` y `CierreSistema`) y `Opciones.UtilTabla` (la usan `AntiguedadEmpresa` y `ReporteGeneral`, sin necesidad de `import` por estar en el mismo paquete).
 
-## 🧩 Descripción de las clases
+## Descripción de las clases
 
 | Clase | Paquete | Responsabilidad |
 |---|---|---|
@@ -152,7 +152,7 @@ SistemaPlanilla/
 | `ExportarHTML` | `Opciones` | Genera los cuatro reportes `.html` dentro de la carpeta `reportes_html`. |
 | `CierreSistema` | `Opciones` | Muestra el mensaje de cierre del sistema. |
 
-## 🧭 Módulos del sistema
+## Módulos del sistema
 
 ### 🔐 Autenticación (en `Planilla.java`)
 
@@ -163,7 +163,7 @@ SistemaPlanilla/
 
 > El usuario se registra en cada ejecución y **no se guarda** de forma permanente.
 
-### 👷 1. Registrar trabajador
+### 1. Registrar trabajador
 
 Solicita, en este orden: nombre, apellido, DNI (8 dígitos), edad, sueldo base, horas extras, pago por hora extra y años en la empresa. Al finalizar muestra el **código generado**.
 
@@ -182,28 +182,28 @@ Casos especiales según el código:
 - El formato se **normaliza** (no conserva el texto original): `martin` genera `Ma`.
 - La edad se agrega **completa** con mínimo dos dígitos; una edad de tres cifras produciría tres dígitos en el código.
 
-### 📋 2. Mostrar datos personales
+### 2. Mostrar datos personales
 Tabla con N°, código, nombre, apellido, DNI y edad. Si no hay trabajadores, muestra *"No hay trabajadores registrados."*
 
-### 💰 3. Mostrar planilla
+### 3. Mostrar planilla
 Tabla con código, nombre, apellido, DNI, base, extras, bruto, AFP, EsSalud, descuento y neto.
 
-### 🕓 4. Antigüedad en la empresa
+### 4. Antigüedad en la empresa
 Tabla con los años de cada trabajador y un resumen con el **trabajador de mayor antigüedad** y el **promedio de años**.
 
-### 📊 5. Reporte general
+### 5. Reporte general
 Tabla con edad, bruto, AFP, EsSalud, descuento y neto, más un cuadro de **indicadores generales**: total de trabajadores, promedio de sueldo neto, mayor sueldo neto y menor sueldo neto (con el nombre del trabajador).
 
-### 🔎 6. Buscar trabajador por nombre
+### 6. Buscar trabajador por nombre
 Compara el nombre ingresado con `equalsIgnoreCase()` (coincidencia **exacta** del nombre, sin distinguir mayúsculas). Muestra una tabla horizontal con 14 columnas: código, nombre, apellido, DNI, edad, base, horas extras, pago por hora extra, bruto, AFP, EsSalud, descuento, neto y años. Si hay varios trabajadores con el mismo nombre, se muestra una tabla por cada coincidencia; si no hay ninguno, informa *"Trabajador no encontrado."*
 
-### 🌐 7. Exportar reportes a HTML
+### 7. Exportar reportes a HTML
 Genera los cuatro reportes descritos en [Generación de reportes HTML](#-generación-de-reportes-html).
 
-### 🚪 8. Salir
+### 8. Salir
 Muestra el mensaje *"Gracias por utilizar el sistema."* y termina el programa. Cualquier otro número muestra *"Opción inválida."*
 
-## 🧮 Cálculos de planilla
+## Cálculos de planilla
 
 Todas las fórmulas están centralizadas en la clase `Trabajador`:
 
@@ -227,7 +227,7 @@ Descuento = 670 + 603       = 1273.00
 Neto      = 6700 − 1273     = 5427.00
 ```
 
-## 🖥️ Ejemplos de funcionamiento
+## Ejemplos de funcionamiento
 
 ### Cambiar la capacidad de trabajadores
 
@@ -275,16 +275,16 @@ Al llegar al límite, el sistema muestra *"Máximo de trabajadores alcanzado."*
 
 ![Búsqueda por nombre](docs/capturas/buscar-trabajador.png)
 
-> 💡 El carácter `�` que aparece en algunos encabezados (por ejemplo, `CÓDIGO` o `N°`) es un problema de codificación de la consola de Windows al mostrar tildes y símbolos; no afecta los cálculos.
+> El carácter `�` que aparece en algunos encabezados (por ejemplo, `CÓDIGO` o `N°`) es un problema de codificación de la consola de Windows al mostrar tildes y símbolos; no afecta los cálculos.
 
-## 🚀 Instalación y ejecución
+## Instalación y ejecución
 
 ### Requisitos
 
 - **JDK** instalado. El código usa `switch` con flechas (`->`) y `Files.writeString()`, por lo que requiere **Java 14 o superior**.
 - *(Opcional)* **Apache NetBeans** para abrir el proyecto.
 
-> ℹ️ El `pom.xml` define `maven.compiler.release` en `27`. Si usas un JDK anterior, cambia ese valor a la versión de tu JDK (14 o superior).
+> El `pom.xml` define `maven.compiler.release` en `27`. Si usas un JDK anterior, cambia ese valor a la versión de tu JDK (14 o superior).
 
 ### Clonar el repositorio
 
@@ -331,7 +331,7 @@ java -cp out Sistema_Planilla.Planilla
 3. Consulta la información con las opciones **2 a 6**.
 4. Usa la opción **7** para exportar los reportes y la **8** para salir.
 
-## 🌐 Generación de reportes HTML
+## Generación de reportes HTML
 
 Al elegir la opción **7**, el método `ExportarHTML.generarReportes()` realiza lo siguiente:
 
@@ -352,7 +352,7 @@ Al elegir la opción **7**, el método `ExportarHTML.generarReportes()` realiza 
 
 Los reportes usan únicamente etiquetas HTML (`<table>`, `<tr>`, `<th>`, `<td>`, `<h1>`, `<ul>`…) con los atributos `border`, `cellpadding` y `cellspacing` en la tabla. **No se utiliza CSS ni JavaScript.** Cada exportación **sobrescribe** los archivos existentes, y se pueden abrir en cualquier navegador. En la carpeta [`reportes_html/`](reportes_html) se incluyen ejemplos generados.
 
-> ℹ️ La **búsqueda individual (opción 6) no se exporta a HTML**: esa funcionalidad no está implementada.
+> La **búsqueda individual (opción 6) no se exporta a HTML**: esa funcionalidad no está implementada.
 
 ## ⚠️ Limitaciones actuales
 
@@ -363,7 +363,7 @@ Los reportes usan únicamente etiquetas HTML (`<table>`, `<tr>`, `<th>`, `<td>`,
 - **Búsqueda por nombre exacto:** no admite coincidencias parciales ni búsqueda por apellido o DNI.
 - **Porcentajes fijos en el código:** AFP (10 %) y EsSalud (9 %) están escritos directamente en `Trabajador`; ambos se aplican como descuento sobre el sueldo bruto, tal como lo implementa el programa.
 
-## 🔮 Posibles mejoras futuras
+## Posibles mejoras futuras
 
 > Las siguientes ideas son **propuestas**; no forman parte de las funcionalidades actuales.
 
@@ -385,4 +385,4 @@ Estudiante de Ingeniería de Sistemas – Universidad Tecnológica del Perú (UT
 
 ---
 
-⭐ Proyecto con fines académicos.
+Proyecto con fines académicos.
