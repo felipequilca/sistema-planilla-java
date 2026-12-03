@@ -1,0 +1,4 @@
+﻿target/
+out/
+nbproject/private/
+*.class
